@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Palm Oil | Environmental Debate | IELTS VĂN THẮNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --b1-color: #e6b422;
+            --b2-color: #2c9c6e;
+            --c1-color: #d45c8c;
+            --c2-color: #9b59b6;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body { font-family: 'Inter', sans-serif; background: #eef2f9; height: 100vh; overflow: hidden; font-size: 0.8rem; color: #1e2f3c; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 50%; background: #fff; overflow-y: auto; padding: 1.6rem 1.8rem; border-right: 1px solid var(--border-light); box-shadow: 2px 0 12px rgba(0,0,0,0.02); }
+        .quiz-section { width: 50%; background: #f8fafd; overflow-y: auto; padding: 1.6rem 1.5rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; letter-spacing: -0.2px; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        .legend { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1.2rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 0.4rem 0.8rem; border-radius: 60px; z-index: 10; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.65rem; padding: 3px 10px; border-radius: 40px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 12px 16px; width: 340px; max-width: 85vw; font-size: 0.7rem; line-height: 1.45; box-shadow: 0 15px 30px rgba(0,0,0,0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.75rem; }
+        .dynamic-tooltip i { font-size: 0.6rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.65rem; }
+        .dynamic-tooltip .context { margin-top: 4px; color: #ffd966; font-size: 0.65rem; font-style: italic; }
+        .dynamic-tooltip .audio-hint { margin-top: 6px; font-size: 0.6rem; color: #a0c4e2; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 4px; }
+        p { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.6; margin-bottom: 0.9rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 2rem 0; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.04); font-size: 0.65rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48, #2c5a6e); color: white; padding: 10px 8px; font-weight: 600; font-size: 0.7rem; }
+        .vocab-table td { padding: 8px 8px; border-bottom: 1px solid #eef2f8; }
+        .level-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.55rem; font-weight: 600; margin-left: 6px; }
+        .quiz-card { background: var(--quiz-bg); border-radius: 22px; margin-bottom: 24px; padding: 1.1rem 1.3rem; box-shadow: var(--card-shadow); border: 1px solid #eef2f8; }
+        .section-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.8rem; color: #1f3e48; border-left: 4px solid var(--b2-color); padding-left: 10px; }
+        .matching-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.7rem; }
+        .matching-table th, .matching-table td { border: 1px solid #e2e9f0; padding: 8px 4px; text-align: center; vertical-align: middle; }
+        .matching-table th:first-child, .matching-table td:first-child { text-align: left; background: #fefaf0; font-weight: 600; }
+        .matching-table th { background: #f1f5f9; font-weight: 700; font-size: 0.7rem; }
+        .radio-cell input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--b2-color); margin: 0; }
+        .btn-submit { background: var(--b2-color); color: white; border: none; padding: 10px 18px; border-radius: 44px; font-weight: 700; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; box-shadow: 0 2px 6px rgba(44,156,110,0.2); }
+        .btn-submit:hover { background: #237d56; transform: scale(0.98); }
+        .score-area { background: linear-gradient(105deg, #1f3e48, #17323b); border-radius: 40px; padding: 10px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); }
+        .explanation-box { background: #eef2f9; border-radius: 16px; padding: 10px 14px; font-size: 0.7rem; margin-top: 10px; border-left: 4px solid var(--b2-color); display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        .word-detail { background: #fff2df; border-radius: 12px; padding: 5px 10px; margin-top: 6px; font-size: 0.65rem; }
+        hr { margin: 14px 0; border-color: #e2e9f0; }
+        .summary-input { display: inline-block; width: 130px; margin: 0 4px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 5px 8px; font-size: 0.7rem; border-radius: 40px; border: 1.5px solid #d0dae5; text-align: center; background: white; font-weight: 500; }
+        .checkbox-group { display: flex; gap: 20px; flex-wrap: wrap; margin: 10px 0; }
+        .checkbox-label { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; cursor: pointer; }
+        @media (max-width: 950px) { body { overflow: auto; height: auto; } .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; } }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.65rem; font-weight: 500; color: #2c5a6e; }
+        .section-letter { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--b2-color); margin-right: 4px; }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-seedling"></i> PALM OIL</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> IELTS VĂN THẮNG - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 8 paragraphs (A-H)</span>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2</div>
+        </div>
+
+        <!-- Passage A-H with all requested highlights -->
+        <p><strong class="section-letter">A.</strong> <span class="v b2" data-word="palm oil" data-level="b2">Palm oil</span> is an <span class="v b1" data-word="edible" data-level="b1">edible</span> oil <span class="v b2" data-word="derived" data-level="b2">derived</span> from the fruit of the African oil palm tree, and is currently the most consumed vegetable oil in the world. It's almost certainly in the <span class="v b1" data-word="soap" data-level="b1">soap</span> we wash with in the morning, the sandwich we have for lunch, and the <span class="v b1" data-word="biscuits" data-level="b1">biscuits</span> we <span class="v b2" data-word="snack on" data-level="b2">snack on</span> during the day. Why is palm oil so attractive for <span class="v b2" data-word="manufacturers" data-level="b2">manufacturers</span>? <span class="v b2" data-word="Primarily" data-level="b2">Primarily</span> because its <span class="v b2" data-word="unique" data-level="b2">unique</span> <span class="v b2" data-word="properties" data-level="b2">properties</span> -- such as remaining <span class="v b1" data-word="solid" data-level="b1">solid</span> at room temperature -- make it an <span class="v c1" data-word="ideal" data-level="c1">ideal</span> <span class="v b2" data-word="ingredient" data-level="b2">ingredient</span> for long-term <span class="v c1" data-word="preservation" data-level="c1">preservation</span>, allowing many packaged foods on supermarket shelves to have 'best before' dates of months, even years, into the future.</p>
+
+        <p><strong class="section-letter">B.</strong> Many farmers have <span class="v c1" data-word="seized the opportunity" data-level="c1">seized the opportunity</span> to maximise the planting of oil palm trees. Between 1990 and 2012, the global land area <span class="v c1" data-word="devoted" data-level="c1">devoted</span> to growing oil palm trees grew from 6 to 17 million hectares, now <span class="v c1" data-word="accounting for" data-level="c1">accounting for</span> around ten percent of total <span class="v b2" data-word="cropland" data-level="b2">cropland</span> in the <span class="v b1" data-word="entire" data-level="b1">entire</span> world. From a mere two million tonnes of palm oil being produced <span class="v b2" data-word="annually" data-level="b2">annually</span> globally 50 years ago, there are now around 60 million tonnes produced every single year, a <span class="v b2" data-word="figure" data-level="b2">figure</span> looking likely to double or even <span class="v b2" data-word="triple" data-level="b2">triple</span> by the middle of the century.</p>
+
+        <p><strong class="section-letter">C.</strong> However, there are multiple reasons why <span class="v c1" data-word="conservationists" data-level="c1">conservationists</span> <span class="v b2" data-word="cite" data-level="b2">cite</span> the rapid <span class="v b2" data-word="spread" data-level="b2">spread</span> of oil palm <span class="v b2" data-word="plantations" data-level="b2">plantations</span> as a major concern. There are countless news stories of <span class="v c1" data-word="deforestation" data-level="c1">deforestation</span>, <span class="v c1" data-word="habitat destruction" data-level="c1">habitat destruction</span> and <span class="v c1" data-word="dwindling" data-level="c1">dwindling</span> species populations, all as a direct result of land clearing to establish oil palm tree <span class="v c1" data-word="monoculture" data-level="c1">monoculture</span> on <span class="v c1" data-word="an industrial scale" data-level="c1">an industrial scale</span>, particularly in Malaysia and Indonesia. Endangered species -- most famously the Sumatran <span class="v b2" data-word="orangutan" data-level="b2">orangutan</span>, but also <span class="v b2" data-word="rhinos" data-level="b2">rhinos</span>, elephants, tigers, and numerous other <span class="v c1" data-word="fauna" data-level="c1">fauna</span> -- have suffered from the <span class="v c1" data-word="unstoppable" data-level="c1">unstoppable</span> <span class="v b2" data-word="spread" data-level="b2">spread</span> of oil palm plantations.</p>
+
+        <p><strong class="section-letter">D.</strong> 'Palm oil is surely one of the greatest <span class="v c1" data-word="threats" data-level="c1">threats</span> to global <span class="v c1" data-word="biodiversity" data-level="c1">biodiversity</span>,' <span class="v b2" data-word="declares" data-level="b2">declares</span> Dr Farnon Ellwood of the University of the West of England, Bristol. 'Palm oil is replacing rainforest, and rainforest is where all the species are. That's a problem.' This has led to some <span class="v c1" data-word="radical" data-level="c1">radical</span> questions among environmentalists, such as whether consumers should try to <span class="v b2" data-word="boycott" data-level="b2">boycott</span> palm oil <span class="v b1" data-word="entirely" data-level="b1">entirely</span>. Meanwhile Bhavani Shankar, Professor at London's School of Oriental and African Studies, argues, 'It's easy to say that palm oil is the <span class="v b1" data-word="enemy" data-level="b1">enemy</span> and we should be against it. It <span class="v b2" data-word="makes for" data-level="b2">makes for</span> a more <span class="v b2" data-word="dramatic" data-level="b2">dramatic</span> story, and it's very <span class="v c1" data-word="intuitive" data-level="c1">intuitive</span>. But given the <span class="v c1" data-word="complexity" data-level="c1">complexity</span> of the argument, I think a much more <span class="v c1" data-word="nuanced" data-level="c1">nuanced</span> story is closer to the truth.'</p>
+
+        <p><strong class="section-letter">E.</strong> One response to the <span class="v b2" data-word="boycott" data-level="b2">boycott</span> movement has been the argument for the vital role palm oil plays in <span class="v b2" data-word="lifting" data-level="b2">lifting</span> many millions of people in the developing world out of <span class="v b2" data-word="poverty" data-level="b2">poverty</span>. Is it <span class="v b2" data-word="desirable" data-level="b2">desirable</span> to have palm oil boycotted, replaced, <span class="v c1" data-word="eliminated" data-level="c1">eliminated</span> from the global supply chain, given how many low-income people in developing countries depend on it for their <span class="v b2" data-word="livelihoods" data-level="b2">livelihoods</span>? How best to strike a <span class="v c1" data-word="utilitarian" data-level="c1">utilitarian</span> balance between these competing factors has become <span class="v c1" data-word="a serious bone of contention" data-level="c1">a serious bone of contention</span>.</p>
+
+        <p><strong class="section-letter">F.</strong> Even the deforestation argument isn't as <span class="v b2" data-word="straightforward" data-level="b2">straightforward</span> as it seems. Oil palm plantations produce at least four and potentially up to ten times more oil per hectare than soybean, rapeseed, sunflower or other competing oils. That <span class="v c1" data-word="immensely" data-level="c1">immensely</span> high <span class="v b2" data-word="yield" data-level="b2">yield</span> -- which is <span class="v c1" data-word="predominantly" data-level="c1">predominantly</span> what makes it so <span class="v b2" data-word="profitable" data-level="b2">profitable</span> -- is potentially also an <span class="v c1" data-word="ecological benefit" data-level="c1">ecological benefit</span>. If ten times more palm oil can be produced from a <span class="v b2" data-word="patch" data-level="b2">patch</span> of land than any competing oil, then ten times more land would need to be cleared in order to produce the same volume of oil from that competitor. <span class="v b2" data-word="As for" data-level="b2">As for</span> the question of <span class="v c1" data-word="carbon emissions" data-level="c1">carbon emissions</span>, the issue really depends on what oil palm trees are replacing. <span class="v b2" data-word="Crops" data-level="b2">Crops</span> <span class="v b2" data-word="vary" data-level="b2">vary</span> in the <span class="v b2" data-word="degree" data-level="b2">degree</span> to which they <span class="v c1" data-word="sequester" data-level="c1">sequester</span> carbon -- in other words, the amount of carbon they <span class="v b2" data-word="capture" data-level="b2">capture</span> from the atmosphere and <span class="v b2" data-word="store" data-level="b2">store</span> within the plant. The more carbon a plant sequesters, the more it reduces the effect of climate change. As Shankar explains: '[Palm oil production] actually sequesters more carbon in some ways than other <span class="v c1" data-word="alternatives" data-level="c1">alternatives</span>. [...] Of course, if you're cutting down <span class="v c1" data-word="virgin forest" data-level="c1">virgin forest</span> it's terrible -- that's what's happening in Indonesia and Malaysia, it's been allowed to get out of hand. But if it's replacing rice, for example, it might actually sequester more carbon.'</p>
+
+        <p><strong class="section-letter">G.</strong> The industry is now <span class="v b2" data-word="regulated" data-level="b2">regulated</span> by a group called the Roundtable on Sustainable Palm Oil (RSPO), <span class="v b2" data-word="consisting of" data-level="b2">consisting of</span> palm growers, retailers, product manufacturers, and other interested parties. Over the past decade or so, an agreement has gradually been reached <span class="v b2" data-word="regarding" data-level="b2">regarding</span> standards that producers of palm oil have to meet in order for their product to be <span class="v b2" data-word="regarded" data-level="b2">regarded</span> as officially '<span class="v b2" data-word="sustainable" data-level="b2">sustainable</span>'. The RSPO <span class="v c1" data-word="insists upon" data-level="c1">insists upon</span> no virgin forest clearing, <span class="v c1" data-word="transparency" data-level="c1">transparency</span> and <span class="v c1" data-word="regular assessment" data-level="c1">regular assessment</span> of carbon stocks, among other <span class="v b2" data-word="criteria" data-level="b2">criteria</span>. Only once these requirements are fully satisfied is the oil allowed to be sold as <span class="v b2" data-word="certified" data-level="b2">certified</span> sustainable palm oil (CSPO). Recent figures show that the RSPO now certifies around 12 million tonnes of palm oil <span class="v b2" data-word="annually" data-level="b2">annually</span>, <span class="v b2" data-word="equivalent" data-level="b2">equivalent</span> to roughly 21 percent of the world's total palm oil production.</p>
+
+        <p><strong class="section-letter">H.</strong> There is even hope that oil palm plantations might not need to be such <span class="v c1" data-word="sterile" data-level="c1">sterile</span> <span class="v c1" data-word="monocultures" data-level="c1">monocultures</span>, or 'green deserts', as Ellwood describes them. New research at Ellwood's lab hints at one plant which might make all the difference. The bird's <span class="v b2" data-word="nest fern" data-level="b2">nest fern</span> (Asplenium nidus) grows on trees in an <span class="v c1" data-word="epiphytic" data-level="c1">epiphytic</span> fashion (meaning it's dependent on the tree only for support, not for nutrients), and is native to many tropical regions, where as a <span class="v c1" data-word="keystone species" data-level="c1">keystone species</span> it performs <span class="v c1" data-word="a vital ecological role" data-level="c1">a vital ecological role</span>. Ellwood believes that reintroducing the bird's nest fern into oil palm plantations could potentially allow these areas to recover their <span class="v c1" data-word="biodiversity" data-level="c1">biodiversity</span>, providing a home for all manner of species, from <span class="v b2" data-word="fungi" data-level="b2">fungi</span> and <span class="v b2" data-word="bacteria" data-level="b2">bacteria</span>, to <span class="v c1" data-word="invertebrates" data-level="c1">invertebrates</span> such as <span class="v b2" data-word="insects" data-level="b2">insects</span>, <span class="v c1" data-word="amphibians" data-level="c1">amphibians</span>, <span class="v b2" data-word="reptiles" data-level="b2">reptiles</span> and even <span class="v b2" data-word="mammals" data-level="b2">mammals</span>.</p>
+
+        <!-- Vocabulary Table -->
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonyms</th></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // Vocabulary data (all highlighted terms including new ones)
+    const vocabulary = [
+        { w: "palm oil", lvl: "b2", en: "edible vegetable oil from oil palm", vn: "dầu cọ", syn: "palm fat", ipa: "/pɑːm ɔɪl/", context: "most consumed vegetable oil" },
+        { w: "edible", lvl: "b1", en: "safe to eat", vn: "có thể ăn được", syn: "consumable, eatable", ipa: "/ˈed.ə.bəl/", context: "edible oil derived from fruit" },
+        { w: "derived", lvl: "b2", en: "obtained from a source", vn: "được lấy từ", syn: "obtained, extracted", ipa: "/dɪˈraɪvd/", context: "derived from the fruit" },
+        { w: "soap", lvl: "b1", en: "substance used for washing", vn: "xà phòng", syn: "detergent, cleanser", ipa: "/səʊp/", context: "soap we wash with" },
+        { w: "biscuits", lvl: "b1", en: "small baked snacks", vn: "bánh quy", syn: "cookies, crackers", ipa: "/ˈbɪs.kɪts/", context: "biscuits we snack on" },
+        { w: "snack on", lvl: "b2", en: "eat a light meal between meals", vn: "ăn nhẹ", syn: "nibble, munch", ipa: "/snæk ɒn/", context: "biscuits we snack on" },
+        { w: "manufacturers", lvl: "b2", en: "companies that make products", vn: "nhà sản xuất", syn: "producers, makers", ipa: "/ˌmæn.jəˈfæk.tʃə.rəz/", context: "attractive for manufacturers" },
+        { w: "Primarily", lvl: "b2", en: "mainly, mostly", vn: "chủ yếu", syn: "chiefly, principally", ipa: "/praɪˈmer.əl.i/", context: "Primarily because" },
+        { w: "unique", lvl: "b2", en: "one of a kind", vn: "độc đáo, duy nhất", syn: "distinctive, singular", ipa: "/juːˈniːk/", context: "unique properties" },
+        { w: "properties", lvl: "b2", en: "characteristics or qualities", vn: "đặc tính", syn: "traits, attributes", ipa: "/ˈprɒp.ə.tiz/", context: "unique properties" },
+        { w: "solid", lvl: "b1", en: "firm and stable", vn: "rắn", syn: "hard, firm", ipa: "/ˈsɒl.ɪd/", context: "remaining solid at room temperature" },
+        { w: "ideal", lvl: "c1", en: "perfect, most suitable", vn: "lý tưởng", syn: "perfect, optimal", ipa: "/aɪˈdiː.əl/", context: "ideal ingredient" },
+        { w: "ingredient", lvl: "b2", en: "component in a recipe/product", vn: "thành phần", syn: "component, element", ipa: "/ɪnˈɡriː.di.ənt/", context: "ideal ingredient for preservation" },
+        { w: "preservation", lvl: "c1", en: "maintaining in original state", vn: "bảo quản", syn: "conservation, keeping", ipa: "/ˌprez.əˈveɪ.ʃən/", context: "long-term preservation" },
+        { w: "seized the opportunity", lvl: "c1", en: "took advantage of a chance", vn: "nắm bắt cơ hội", syn: "grabbed the chance", ipa: "phrase", context: "seized the opportunity to maximise" },
+        { w: "devoted", lvl: "c1", en: "dedicated or allocated", vn: "dành riêng", syn: "allocated, assigned", ipa: "/dɪˈvəʊ.tɪd/", context: "land area devoted to growing" },
+        { w: "accounting for", lvl: "c1", en: "constituting or comprising", vn: "chiếm", syn: "comprising, representing", ipa: "phrase", context: "accounting for ten percent" },
+        { w: "cropland", lvl: "b2", en: "land used for growing crops", vn: "đất trồng trọt", syn: "farmland, arable land", ipa: "/ˈkrɒp.lænd/", context: "total cropland" },
+        { w: "entire", lvl: "b1", en: "whole, complete", vn: "toàn bộ", syn: "whole, total", ipa: "/ɪnˈtaɪər/", context: "entire world" },
+        { w: "annually", lvl: "b2", en: "yearly", vn: "hàng năm", syn: "yearly, per year", ipa: "/ˈæn.ju.ə.li/", context: "produced annually" },
+        { w: "figure", lvl: "b2", en: "number or statistic", vn: "con số", syn: "number, statistic", ipa: "/ˈfɪɡ.ər/", context: "a figure looking likely" },
+        { w: "triple", lvl: "b2", en: "become three times as much", vn: "tăng gấp ba", syn: "treble, threefold", ipa: "/ˈtrɪp.əl/", context: "double or even triple" },
+        { w: "cite", lvl: "b2", en: "refer to as evidence", vn: "trích dẫn, viện dẫn", syn: "quote, reference", ipa: "/saɪt/", context: "conservationists cite" },
+        { w: "spread", lvl: "b2", en: "expansion or extension", vn: "lan rộng", syn: "expansion, proliferation", ipa: "/spred/", context: "rapid spread of plantations" },
+        { w: "plantations", lvl: "b2", en: "large agricultural estates", vn: "đồn điền", syn: "estates, farms", ipa: "/plænˈteɪ.ʃənz/", context: "oil palm plantations" },
+        { w: "conservationists", lvl: "c1", en: "people who protect the environment", vn: "nhà bảo tồn", syn: "environmentalists, preservationists", ipa: "/ˌkɒn.səˈveɪ.ʃə.nɪsts/", context: "conservationists cite the rapid spread" },
+        { w: "dwindling", lvl: "c1", en: "gradually diminishing", vn: "suy giảm, thu hẹp", syn: "shrinking, decreasing, diminishing", ipa: "/ˈdwɪn.dl.ɪŋ/", context: "dwindling species populations" },
+        { w: "monoculture", lvl: "c1", en: "cultivation of a single crop", vn: "độc canh", syn: "single-crop farming", ipa: "/ˈmɒn.əʊˌkʌl.tʃər/", context: "oil palm tree monoculture" },
+        { w: "orangutan", lvl: "b2", en: "large ape native to Borneo and Sumatra", vn: "đười ươi", syn: "great ape", ipa: "/ɔːˈræŋ.ə.tæn/", context: "Sumatran orangutan" },
+        { w: "habitat destruction", lvl: "c1", en: "damage to natural homes", vn: "phá hủy môi trường sống", syn: "ecosystem damage", ipa: "phrase", context: "habitat destruction" },
+        { w: "an industrial scale", lvl: "c1", en: "large commercial level", vn: "quy mô công nghiệp", syn: "massive scale", ipa: "phrase", context: "on an industrial scale" },
+        { w: "rhinos", lvl: "b2", en: "large thick-skinned mammals", vn: "tê giác", syn: "rhinoceroses", ipa: "/ˈraɪ.nəʊz/", context: "rhinos, elephants, tigers" },
+        { w: "fauna", lvl: "c1", en: "animals of a region", vn: "động vật", syn: "wildlife, animal life", ipa: "/ˈfɔː.nə/", context: "numerous other fauna" },
+        { w: "unstoppable", lvl: "c1", en: "cannot be stopped", vn: "không thể ngăn cản", syn: "inexorable, relentless", ipa: "/ʌnˈstɒp.ə.bəl/", context: "unstoppable spread" },
+        { w: "threats", lvl: "c1", en: "dangers or risks", vn: "mối đe dọa", syn: "dangers, perils", ipa: "/θrets/", context: "greatest threats to biodiversity" },
+        { w: "declares", lvl: "b2", en: "states formally", vn: "tuyên bố", syn: "announces, proclaims", ipa: "/dɪˈkleəz/", context: "declares Dr Farnon Ellwood" },
+        { w: "radical", lvl: "c1", en: "extreme, fundamental", vn: "cấp tiến, triệt để", syn: "extreme, drastic", ipa: "/ˈræd.ɪ.kəl/", context: "radical questions" },
+        { w: "entirely", lvl: "b1", en: "completely", vn: "hoàn toàn", syn: "wholly, totally", ipa: "/ɪnˈtaɪə.li/", context: "boycott palm oil entirely" },
+        { w: "enemy", lvl: "b1", en: "adversary, opponent", vn: "kẻ thù", syn: "foe, antagonist", ipa: "/ˈen.ə.mi/", context: "palm oil is the enemy" },
+        { w: "makes for", lvl: "b2", en: "results in, contributes to", vn: "tạo nên, dẫn đến", syn: "produces, creates", ipa: "phrase", context: "makes for a more dramatic story" },
+        { w: "dramatic", lvl: "b2", en: "striking and exciting", vn: "kịch tính", syn: "striking, sensational", ipa: "/drəˈmæt.ɪk/", context: "dramatic story" },
+        { w: "intuitive", lvl: "c1", en: "based on instinct rather than logic", vn: "trực quan", syn: "instinctive, spontaneous", ipa: "/ɪnˈtjuː.ɪ.tɪv/", context: "very intuitive" },
+        { w: "complexity", lvl: "c1", en: "state of being intricate", vn: "sự phức tạp", syn: "intricacy, complication", ipa: "/kəmˈplek.sə.ti/", context: "complexity of the argument" },
+        { w: "nuanced", lvl: "c1", en: "characterized by subtle differences", vn: "tinh tế, có nhiều sắc thái", syn: "subtle, refined, detailed", ipa: "/ˈnjuː.ɑːnst/", context: "a more nuanced story" },
+        { w: "boycott", lvl: "b2", en: "refuse to buy/use", vn: "tẩy chay", syn: "avoid, reject", ipa: "/ˈbɔɪ.kɒt/", context: "boycott movement" },
+        { w: "lifting", lvl: "b2", en: "raising to higher level", vn: "nâng lên", syn: "raising, elevating", ipa: "/ˈlɪf.tɪŋ/", context: "lifting people out of poverty" },
+        { w: "poverty", lvl: "b2", en: "state of being poor", vn: "nghèo đói", syn: "destitution, penury", ipa: "/ˈpɒv.ə.ti/", context: "out of poverty" },
+        { w: "desirable", lvl: "b2", en: "worth having or wanting", vn: "đáng mong muốn", syn: "preferable, advantageous", ipa: "/dɪˈzaɪə.rə.bəl/", context: "Is it desirable" },
+        { w: "eliminated", lvl: "c1", en: "completely removed", vn: "loại bỏ", syn: "removed, eradicated", ipa: "/ɪˈlɪm.ɪ.neɪ.tɪd/", context: "replaced, eliminated" },
+        { w: "utilitarian", lvl: "c1", en: "practical and useful", vn: "thực dụng", syn: "functional, pragmatic", ipa: "/ˌjuː.tɪ.lɪˈteə.ri.ən/", context: "utilitarian balance" },
+        { w: "a serious bone of contention", lvl: "c1", en: "a major point of disagreement", vn: "điểm gây tranh cãi gay gắt", syn: "disputed issue", ipa: "phrase", context: "become a serious bone of contention" },
+        { w: "straightforward", lvl: "b2", en: "simple, uncomplicated", vn: "đơn giản, dễ hiểu", syn: "simple, direct", ipa: "/ˌstreɪtˈfɔː.wəd/", context: "isn't as straightforward" },
+        { w: "immensely", lvl: "c1", en: "extremely, very greatly", vn: "vô cùng", syn: "extremely, enormously", ipa: "/ɪˈmens.li/", context: "immensely high yield" },
+        { w: "predominantly", lvl: "c1", en: "mainly, for the most part", vn: "chủ yếu", syn: "chiefly, primarily", ipa: "/prɪˈdɒm.ɪ.nənt.li/", context: "predominantly what makes it profitable" },
+        { w: "profitable", lvl: "b2", en: "yielding profit or gain", vn: "có lợi nhuận", syn: "lucrative, gainful", ipa: "/ˈprɒf.ɪ.tə.bəl/", context: "makes it so profitable" },
+        { w: "ecological benefit", lvl: "c1", en: "advantage for the environment", vn: "lợi ích sinh thái", syn: "environmental gain", ipa: "phrase", context: "also an ecological benefit" },
+        { w: "patch", lvl: "b2", en: "small area of land", vn: "mảnh đất nhỏ", syn: "plot, tract", ipa: "/pætʃ/", context: "from a patch of land" },
+        { w: "As for", lvl: "b2", en: "regarding, concerning", vn: "về phần", syn: "with regard to", ipa: "phrase", context: "As for the question" },
+        { w: "carbon emissions", lvl: "c1", en: "release of carbon dioxide", vn: "khí thải carbon", syn: "CO2 output", ipa: "phrase", context: "question of carbon emissions" },
+        { w: "crops", lvl: "b2", en: "plants grown for food", vn: "cây trồng", syn: "harvests, produce", ipa: "/krɒps/", context: "crops vary in the degree" },
+        { w: "vary", lvl: "b2", en: "differ, be different", vn: "khác nhau", syn: "differ, diverge", ipa: "/ˈveə.ri/", context: "crops vary in the degree" },
+        { w: "degree", lvl: "b2", en: "extent or level", vn: "mức độ", syn: "extent, level", ipa: "/dɪˈɡriː/", context: "vary in the degree" },
+        { w: "sequester", lvl: "c1", en: "to isolate or store carbon", vn: "cô lập, hấp thụ (carbon)", syn: "absorb, trap, isolate", ipa: "/sɪˈkwes.tər/", context: "sequester carbon from atmosphere" },
+        { w: "capture", lvl: "b2", en: "take and hold", vn: "thu giữ, hấp thụ", syn: "absorb, trap", ipa: "/ˈkæp.tʃər/", context: "capture from the atmosphere" },
+        { w: "store", lvl: "b2", en: "keep for future use", vn: "lưu trữ", syn: "stockpile, retain", ipa: "/stɔːr/", context: "store within the plant" },
+        { w: "alternatives", lvl: "c1", en: "other options or substitutes", vn: "lựa chọn thay thế", syn: "substitutes, options", ipa: "/ɔːlˈtɜː.nə.tɪvz/", context: "other alternatives" },
+        { w: "virgin forest", lvl: "c1", en: "old-growth forest untouched", vn: "rừng nguyên sinh", syn: "primary forest", ipa: "phrase", context: "cutting down virgin forest" },
+        { w: "regulated", lvl: "b2", en: "controlled by rules", vn: "được quản lý, điều chỉnh", syn: "controlled, supervised", ipa: "/ˈreɡ.jə.leɪ.tɪd/", context: "industry is now regulated" },
+        { w: "consisting of", lvl: "b2", en: "comprising, made up of", vn: "bao gồm", syn: "composed of", ipa: "phrase", context: "consisting of palm growers" },
+        { w: "regarding", lvl: "b2", en: "concerning, about", vn: "liên quan đến", syn: "concerning, respecting", ipa: "/rɪˈɡɑː.dɪŋ/", context: "regarding standards" },
+        { w: "regarded", lvl: "b2", en: "considered, viewed", vn: "được coi là", syn: "considered, seen as", ipa: "/rɪˈɡɑː.dɪd/", context: "to be regarded as sustainable" },
+        { w: "sustainable", lvl: "b2", en: "able to be maintained without harming environment", vn: "bền vững", syn: "eco-friendly, renewable", ipa: "/səˈsteɪ.nə.bəl/", context: "certified sustainable palm oil" },
+        { w: "insists upon", lvl: "c1", en: "demands, requires firmly", vn: "khăng khăng đòi hỏi", syn: "demands, requires", ipa: "phrase", context: "RSPO insists upon no virgin forest clearing" },
+        { w: "transparency", lvl: "c1", en: "openness, clarity of practices", vn: "sự minh bạch", syn: "openness, clarity, honesty", ipa: "/trænsˈpær.ən.si/", context: "insists upon transparency" },
+        { w: "regular assessment", lvl: "c1", en: "periodic evaluation", vn: "đánh giá định kỳ", syn: "routine check, periodic review", ipa: "phrase", context: "regular assessment of carbon stocks" },
+        { w: "criteria", lvl: "b2", en: "standards for judgment", vn: "tiêu chí", syn: "standards, benchmarks", ipa: "/kraɪˈtɪə.ri.ə/", context: "among other criteria" },
+        { w: "certified", lvl: "b2", en: "officially recognized", vn: "được chứng nhận", syn: "approved, accredited", ipa: "/ˈsɜː.tɪ.faɪd/", context: "certified sustainable palm oil" },
+        { w: "equivalent", lvl: "b2", en: "equal in value or amount", vn: "tương đương", syn: "equal, comparable", ipa: "/ɪˈkwɪv.əl.ənt/", context: "equivalent to 21 percent" },
+        { w: "sterile", lvl: "c1", en: "barren, unproductive", vn: "cằn cỗi, vô sinh", syn: "barren, infertile", ipa: "/ˈster.aɪl/", context: "sterile monocultures" },
+        { w: "monocultures", lvl: "c1", en: "cultivation of single crop", vn: "độc canh", syn: "single-crop farming", ipa: "/ˈmɒn.əʊˌkʌl.tʃəz/", context: "sterile monocultures" },
+        { w: "nest fern", lvl: "b2", en: "bird's nest fern plant", vn: "cây tổ chim", syn: "Asplenium nidus", ipa: "phrase", context: "bird's nest fern" },
+        { w: "epiphytic", lvl: "c1", en: "growing on another plant", vn: "biểu sinh", syn: "air plant", ipa: "/ˌep.ɪˈfɪt.ɪk/", context: "epiphytic fashion" },
+        { w: "keystone species", lvl: "c1", en: "species crucial for ecosystem", vn: "loài chủ chốt", syn: "cornerstone species", ipa: "phrase", context: "keystone species performs vital role" },
+        { w: "a vital ecological role", lvl: "c1", en: "crucial environmental function", vn: "vai trò sinh thái quan trọng", syn: "essential function", ipa: "phrase", context: "performs a vital ecological role" },
+        { w: "biodiversity", lvl: "c1", en: "variety of plant/animal life", vn: "đa dạng sinh học", syn: "ecological variety", ipa: "/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/", context: "recover their biodiversity" },
+        { w: "invertebrates", lvl: "c1", en: "animals without backbone", vn: "động vật không xương sống", syn: "insects, mollusks", ipa: "/ɪnˈvɜː.tɪ.brət/", context: "invertebrates such as insects" },
+        { w: "insects", lvl: "b2", en: "small arthropod animals", vn: "côn trùng", syn: "bugs, creepy-crawlies", ipa: "/ˈɪn.sekts/", context: "invertebrates such as insects" },
+        { w: "fungi", lvl: "b2", en: "mushrooms, molds, yeasts", vn: "nấm", syn: "mushrooms, molds", ipa: "/ˈfʌŋ.ɡaɪ/", context: "from fungi and bacteria" },
+        { w: "bacteria", lvl: "b2", en: "microscopic single-celled organisms", vn: "vi khuẩn", syn: "microbes, germs", ipa: "/bækˈtɪə.ri.ə/", context: "fungi and bacteria" },
+        { w: "amphibians", lvl: "c1", en: "frogs, toads, salamanders", vn: "động vật lưỡng cư", syn: "frogs, newts", ipa: "/æmˈfɪb.i.ənz/", context: "amphibians, reptiles" },
+        { w: "reptiles", lvl: "b2", en: "snakes, lizards, turtles", vn: "động vật bò sát", syn: "snakes, lizards", ipa: "/ˈrep.taɪlz/", context: "amphibians, reptiles" },
+        { w: "mammals", lvl: "b2", en: "warm-blooded animals with hair", vn: "động vật có vú", syn: "warm-blooded animals", ipa: "/ˈmæm.əlz/", context: "even mammals" }
+    ];
+    const tbodyElem = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const badge = `<span class="level-badge" style="background:var(--${item.lvl}-color);color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbodyElem.innerHTML += `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${badge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Tooltip functions with audio hint
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w === wordKey);
+        if (entry) return `<b>📘 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 <strong>${entry.en}</strong><br>🇻🇳 ${entry.vn}<br><div class="synonym">🔁 ${entry.syn}</div><div class="context">📖 ${entry.context || "Appears in passage."}</div><div class="audio-hint">🔊 Click on the word to hear pronunciation</div>`;
+        return `<b>🔍 ${wordKey}</b><br>Definition not available.<div class="audio-hint">🔊 Click on the word to hear pronunciation</div>`;
+    }
+    let activeTooltip = null, hideTimeout = null;
+    function showTooltip(e) {
+        const word = e.currentTarget.getAttribute('data-word');
+        if (!word) return;
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const rect = e.currentTarget.getBoundingClientRect();
+        const div = document.createElement('div'); div.className = 'dynamic-tooltip'; div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 8, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 8;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        activeTooltip = div;
+    }
+    function hideTooltip() { hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 150); }
+    function playPronunciation(word) { 
+        if (!word) return; 
+        // Tìm từ đúng trong vocabulary để lấy IPA và phát âm chính xác hơn
+        const entry = vocabulary.find(v => v.w === word);
+        const textToSpeak = entry ? entry.w : word;
+        const utterance = new SpeechSynthesisUtterance(textToSpeak); 
+        utterance.lang = 'en-US'; 
+        utterance.rate = 0.85; 
+        window.speechSynthesis.cancel(); 
+        window.speechSynthesis.speak(utterance); 
+    }
+    function attachTooltipEvents(container = document) {
+        container.querySelectorAll('.v').forEach(el => {
+            el.removeEventListener('mouseenter', showTooltip);
+            el.removeEventListener('mouseleave', hideTooltip);
+            el.removeEventListener('click', (e) => { e.stopPropagation(); const w = el.getAttribute('data-word'); if(w) playPronunciation(w); });
+            el.addEventListener('mouseenter', showTooltip);
+            el.addEventListener('mouseleave', hideTooltip);
+            el.addEventListener('click', (e) => { e.stopPropagation(); const w = el.getAttribute('data-word'); if(w) playPronunciation(w); });
+        });
+    }
+    attachTooltipEvents();
+
+    // Helper chuẩn hóa đáp án cho câu 24
+    function normalizeAnswer(str) {
+        if (!str) return "";
+        let normalized = str.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, '');
+        // Cho phép orangutan, orang-utan, sumatran orangutan
+        if (normalized === "orangutan" || normalized === "orang-utan" || normalized === "sumatran orangutan") {
+            return "orangutan";
+        }
+        return normalized;
+    }
+
+    // Quiz data & correct answers
+    const correctMap = {
+        q14: "F", q15: "G", q16: "A", q17: "H", q18: "B", q19: "E", q20: "C",
+        q21: ["B", "C"],
+        q23: "solid",
+        q24: "orangutan",
+        q25: "carbon stocks",
+        q26: "biodiversity"
+    };
+    let user = {
+        q14: "", q15: "", q16: "", q17: "", q18: "", q19: "", q20: "",
+        q21_A: false, q21_B: false, q21_C: false, q21_D: false, q21_E: false,
+        q23: "", q24: "", q25: "", q26: ""
+    };
+    let submitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        const sections = ['A','B','C','D','E','F','G','H'];
+        const q14_20 = [
+            { num: 14, text: "examples of a range of potential environmental advantages of oil palm tree cultivation" },
+            { num: 15, text: "description of an organisation which controls the environmental impact of palm oil production" },
+            { num: 16, text: "examples of the widespread global use of palm oil" },
+            { num: 17, text: "reference to a particular species which could benefit the ecosystem of oil palm plantations" },
+            { num: 18, text: "figures illustrating the rapid expansion of the palm oil industry" },
+            { num: 19, text: "an economic justification for not opposing the palm oil industry" },
+            { num: 20, text: "examples of creatures badly affected by the establishment of oil palm plantations" }
+        ];
+        let tableHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 14–20</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+        Reading Passage has eight sections, <strong>A-H</strong>. Which section contains the following information?<br>
+        Write the correct letter, <strong>A-H</strong>, in boxes 14-20.
+        </div>
+        <table class="matching-table"><thead><tr><th>Question</th>${sections.map(s => `<th>${s}</th>`).join('')}</thead><tbody>`;
+        for (let q of q14_20) {
+            tableHtml += `<tr><td class="question-cell"><strong>${q.num}.</strong> ${q.text}</td>`;
+            for (let s of sections) {
+                const checked = (user[`q${q.num}`] === s);
+                tableHtml += `<td class="radio-cell"><input type="radio" name="q${q.num}" value="${s}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}></td>`;
+            }
+            tableHtml += `</tr>`;
+        }
+        tableHtml += `</tbody></table>`;
+        for (let q of q14_20) tableHtml += `<div id="exp-${q.num}" class="explanation-box"></div>`;
+        tableHtml += `</div>`;
+
+        const optionTexts = { A: "Its membership has grown steadily over the last decade.", B: "It demands that certified producers be open and honest about their practices.", C: "It took several years to establish its set of criteria for sustainable palm oil certification.", D: "Its regulations regarding sustainability are stricter than those governing other industries.", E: "It was formed at the request of environmentalists concerned about the loss of virgin forests." };
+        let mcHtml = `<div class="quiz-card"><div class="section-title">🔘 Questions 21 & 22</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+        Which <strong>TWO</strong> statements are made about the Roundtable on Sustainable Palm Oil (RSPO)?<br>
+        Write the correct letters in boxes 21 and 22.
+        </div>
+        <div class="checkbox-group">`;
+        ['A','B','C','D','E'].forEach(opt => {
+            const checked = user[`q21_${opt}`] || false;
+            mcHtml += `<label class="checkbox-label"><input type="checkbox" value="${opt}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''} class="rspo-chk"> ${opt}. ${optionTexts[opt]}</label>`;
+        });
+        mcHtml += `</div><div id="exp-21-22" class="explanation-box"></div></div>`;
+
+        let summaryHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 23–26</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+        Complete the sentences below.<br>
+        Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.<br>
+        Write your answers in boxes 23-26.
+        </div>
+        <div style="font-size:0.73rem; line-height:1.8;">
+        23. One advantage of palm oil for manufacturers is that it stays <span class="summary-input"><input type="text" id="inp-23" placeholder="23" ${submitted ? 'disabled' : ''} value="${user.q23}"></span> even when not refrigerated.<br>
+        24. The <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span> is the best known of the animals suffering habitat loss as a result of the spread of oil palm plantations.<br>
+        25. As one of its criteria for certification, the RSPO insists that growers check <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span> on a routine basis.<br>
+        26. Ellwood and his researchers are looking into whether the bird's nest fern could restore <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span> in areas where oil palm trees are grown.
+        </div>
+        <div id="exp-summary" class="explanation-box"></div>
+        </div>`;
+
+        container.innerHTML = tableHtml + mcHtml + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        attachTooltipEvents(container);
+        if (!submitted) {
+            for (let i = 14; i <= 20; i++) document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.addEventListener('change', (e) => { if(e.target.checked) user[`q${i}`] = e.target.value; }));
+            document.querySelectorAll('.rspo-chk').forEach(chk => chk.addEventListener('change', (e) => { user[`q21_${e.target.value}`] = e.target.checked; }));
+            for (let i = 23; i <= 26; i++) document.getElementById(`inp-${i}`)?.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim(); });
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        // Questions 14-20
+        for (let i = 14; i <= 20; i++) {
+            const u = user[`q${i}`];
+            const c = correctMap[`q${i}`];
+            const ok = (u === c);
+            if (ok) totalScore++;
+            const div = document.getElementById(`exp-${i}`);
+            if (div) {
+                div.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${u || '(not selected)'} | Correct: ${c}<br><br><strong>📖 Explanation:</strong> ${getParaExplanation(i, c)}`;
+                div.classList.add('show');
+            }
+        }
+        // Questions 21-22
+        const selected = [];
+        for (let opt of ['A','B','C','D','E']) if (user[`q21_${opt}`]) selected.push(opt);
+        const okRSPO = (selected.length === 2 && selected.includes('B') && selected.includes('C') && !selected.includes('A') && !selected.includes('D') && !selected.includes('E'));
+        if (okRSPO) totalScore += 2;
+        const expR = document.getElementById('exp-21-22');
+        if (expR) {
+            expR.innerHTML = `<strong>${okRSPO ? '✅ Correct (+2)' : '❌ Incorrect (0/2)'}</strong><br>Your choices: ${selected.length ? selected.join(', ') : 'none'} | Correct: B, C<br><br><strong>📖 Explanation:</strong> Paragraph G: 'Over the past decade... gradually reached' (C) and 'insists upon transparency' (B).`;
+            expR.classList.add('show');
+        }
+        // Questions 23-26 (có xử lý đặc biệt cho câu 24)
+        let summaryHtml = "";
+        for (let i = 23; i <= 26; i++) {
+            let userAnswer = user[`q${i}`] || "";
+            let correctAnswer = correctMap[`q${i}`];
+            let isCorrect = false;
+            if (i === 24) {
+                let userNorm = normalizeAnswer(userAnswer);
+                let correctNorm = "orangutan";
+                isCorrect = (userNorm === correctNorm);
+            } else {
+                isCorrect = (userAnswer.trim().toLowerCase() === correctAnswer.toLowerCase());
+            }
+            if (isCorrect) totalScore++;
+            summaryHtml += `<p><strong>${i}.</strong> Your: "${userAnswer}" → ${isCorrect ? '✓' : '✗'} (correct: ${correctAnswer})</p>`;
+        }
+        const sumDiv = document.getElementById('exp-summary');
+        if (sumDiv) {
+            sumDiv.innerHTML = `<strong>📋 Summary results (23-26)</strong>${summaryHtml}<div class="word-detail">🔍 23: 'solid' (paragraph A). 24: 'Sumatran orangutan' or 'orangutan' / 'orang-utan' (paragraph C). 25: 'carbon stocks' (paragraph G: 'regular assessment of carbon stocks'). 26: 'biodiversity' (paragraph H).</div>`;
+            sumDiv.classList.add('show');
+        }
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        document.querySelectorAll('input, select, button, .rspo-chk').forEach(el => { if (el.id !== 'resetQuizBtn') el.disabled = true; });
+        const sb = document.getElementById('submitBtn');
+        if (sb) sb.disabled = true;
+    }
+
+    function getParaExplanation(qNum, correct) {
+        const ex = {
+            14: "Paragraph F: discusses higher yield (4-10x more oil per hectare) and carbon sequestration as environmental benefits.",
+            15: "Paragraph G: describes the Roundtable on Sustainable Palm Oil (RSPO) which regulates the industry.",
+            16: "Paragraph A: lists everyday products containing palm oil (soap, sandwich, biscuits).",
+            17: "Paragraph H: bird's nest fern could restore biodiversity in oil palm plantations.",
+            18: "Paragraph B: provides figures (6 to 17 million hectares, 2 to 60 million tonnes) showing rapid expansion.",
+            19: "Paragraph E: discusses poverty alleviation and livelihoods in developing countries as economic justification.",
+            20: "Paragraph C: lists orangutan, rhinos, elephants, tigers as creatures badly affected."
+        };
+        return ex[qNum] || "Refer to passage.";
+    }
+
+    function resetAll() {
+        user = { q14: "", q15: "", q16: "", q17: "", q18: "", q19: "", q20: "", q21_A: false, q21_B: false, q21_C: false, q21_D: false, q21_E: false, q23: "", q24: "", q25: "", q26: "" };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
